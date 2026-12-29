@@ -2,14 +2,14 @@
 
 # Netflix Catalogue Analytics
 
-**Interactive dashboard and content-based recommender for 8,807 Netflix titles**
+**What people watched from 2025 to June 2026, plus a catalogue explorer and recommender**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
-<img src="dashboard-preview.png" alt="Dashboard showing catalogue metrics and titles added per year" width="800">
+<img src="dashboard-preview.png" alt="Dashboard showing the most viewed films and TV seasons for January to June 2026" width="800">
 
 </div>
 
@@ -17,34 +17,56 @@
 
 ## Overview
 
-This project explores the Netflix catalogue, covering titles added up to September 2021, and turns the original notebook analysis into an interactive application.
+An interactive dashboard built on two datasets, analysed separately:
+
+| Section | Data | Period |
+|---|---|---|
+| Viewing | Netflix *What We Watched* engagement reports | January 2025 to June 2026 |
+| Catalogue | `netflix_titles.csv`, 8,807 titles | Titles added up to September 2021 |
+
+The viewing reports have no country, cast, director or genre columns, so the two are not merged.
 
 ## Features
 
-| Feature | Description |
-|---|---|
-| Filters | Type, release year, country and genre |
-| Trends | Titles added per year and by month |
-| Geography | World map, top countries and audience mix |
-| Content | Genres, ratings, running time and seasons |
-| Creators | Most frequent directors and actors |
-| Recommendations | Similar titles using TF-IDF and cosine similarity |
-| Explorer | Search and download filtered data |
+**Viewing**
+
+- Top 10 films and TV seasons for each half-year
+- Hours watched over time and staying power across reports
+- How concentrated viewing is
+- Title tracker and searchable explorer with CSV download
+
+**Catalogue**
+
+- Filters by type, release year, country and genre
+- Trends, world map, genres, ratings, directors and actors
+- Similar-title recommendations using TF-IDF and cosine similarity
 
 ## Key findings
 
+**Viewing, January 2025 to June 2026**
+
+| | Jan–Jun 2025 | Jul–Dec 2025 | Jan–Jun 2026 |
+|---|---:|---:|---:|
+| Hours watched (billions) | 95.2 | 96.2 | 97.7 |
+| Share of views going to the top 10% of titles | 65% | 64% | 62% |
+
+- The most viewed films and TV seasons of January to June 2026 include **War Machine (147M views)** and **His & Hers (104M views)**.
+- **KPop Demon Hunters** has the most views across the three reports, about 649M.
+- TV accounts for roughly **three quarters** of hours watched.
+
+**Catalogue, to September 2021**
+
 - **Movies make up 70%** of titles, with a median running time of 98 minutes.
-- **The United States (3,690), India (1,046) and the United Kingdom (806)** appear most often. Co-productions count for each country.
-- **International Movies, Dramas and Comedies** are the most common genre labels.
+- **The United States (3,690), India (1,046) and the United Kingdom (806)** appear most often.
 - **67% of TV shows** have only one season.
-- **Audience mix differs by country:** 56% of India's titles are rated for teens, while 48% of United States titles are rated for adults.
-- Titles added peaked in **2019**. The 2021 data is incomplete.
 
 ## Data cleaning
 
 - Moved running times that were stored in the rating column.
 - Split comma-separated countries, genres, directors and cast before counting.
 - Labelled missing directors, cast, countries and ratings as unknown.
+- Removed footnote rows from the viewing reports and marked the combined "Other" totals.
+- Kept different titles with the same name apart, using release date.
 
 ## Run locally
 
@@ -55,6 +77,17 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Adding a new report
+
+Download the next report from [Netflix](https://about.netflix.com/news/what-we-watched-the-first-half-of-2026) into a `reports/` folder together with the earlier ones, then run:
+
+```bash
+pip install openpyxl
+python prepare_data.py reports
+```
+
+The dashboard picks up the new half-year. Text that names the date range needs updating by hand.
+
 ## Project structure
 
 ```text
@@ -62,7 +95,10 @@ Netflix-Data-Analysis/
 ├── .streamlit/
 │   └── config.toml
 ├── app.py
+├── viewing.py
+├── prepare_data.py
 ├── netflix_titles.csv
+├── netflix_engagement.csv
 ├── Netflix_Data_Analysis.ipynb
 ├── requirements.txt
 ├── dashboard-preview.png
@@ -71,9 +107,14 @@ Netflix-Data-Analysis/
 
 ## Limitations
 
-- The data describes the catalogue, not viewing figures or popularity.
+- Views are Netflix's own measure: hours watched divided by running time.
+- The first half of 2025 omits the combined total for small titles, so comparisons are approximate.
 - Recommendations are based on text similarity and have not been evaluated with user data.
 - This is an independent educational project, not affiliated with Netflix.
+
+## Data source
+
+Viewing figures come from Netflix's *What We Watched* engagement reports ([Jan–Jun 2025](https://about.netflix.com/news/what-we-watched-the-first-half-of-2025), [Jul–Dec 2025](https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2025), [Jan–Jun 2026](https://about.netflix.com/news/what-we-watched-the-first-half-of-2026)). The figures belong to Netflix.
 
 ## Author
 

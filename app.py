@@ -7,6 +7,8 @@ import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 
+import viewing
+
 st.set_page_config(page_title="StreamScope · Netflix Analytics", page_icon="🎬", layout="wide")
 
 CORAL, VIOLET, TEAL, GRID = "#FF5A5F", "#8B5CF6", "#2DD4BF", "rgba(190,180,220,.13)"
@@ -97,16 +99,33 @@ def cards(items):
     st.markdown(f'<div class="grid">{body}</div>', unsafe_allow_html=True)
 
 
-data = load_data()
-
 st.markdown("""
 <div class="hero">
-  <div class="pill">● Data analytics · Content-based recommendations</div>
-  <h1>Inside the <em class="grad">Netflix catalogue</em></h1>
-  <p>Explore thousands of movies and shows by country, genre and audience, and find titles similar to one you like.
-     Data covers titles added up to September 2021.</p>
+  <div class="pill">● Viewing data to June 2026 · Content-based recommendations</div>
+  <h1>Inside <em class="grad">Netflix</em></h1>
+  <p>What people watched from January 2025 to June 2026, plus a catalogue explorer and recommender
+     for titles added up to September 2021.</p>
 </div>
 """, unsafe_allow_html=True)
+
+WATCHING, CATALOGUE = "📺 Viewing · 2025 to Jun 2026", "📚 Catalogue · to Sep 2021"
+section = st.segmented_control("Section", [WATCHING, CATALOGUE], default=WATCHING,
+                               label_visibility="collapsed") or WATCHING
+
+
+def footer():
+    st.markdown('<div class="footer">Built by <b>Ojas Savkar</b> · '
+                '<a href="https://github.com/Ojas4git/Netflix-Data-Analysis">Source on GitHub</a><br>'
+                'Viewing figures: Netflix, <i>What We Watched</i> engagement reports. '
+                'Independent educational project, not affiliated with Netflix.</div>', unsafe_allow_html=True)
+
+
+if section == WATCHING:
+    viewing.render(style, cards)
+    footer()
+    st.stop()
+
+data = load_data()
 
 with st.sidebar:
     st.header("🎬 Filters")
@@ -248,6 +267,4 @@ with explore:
     st.download_button("⬇️ Download these results", table[columns].to_csv(index=False),
                        "netflix_filtered.csv", "text/csv")
 
-st.markdown('<div class="footer">Built by <b>Ojas Savkar</b> · '
-            '<a href="https://github.com/Ojas4git/Netflix-Data-Analysis">Source on GitHub</a><br>'
-            'Independent educational project, not affiliated with Netflix.</div>', unsafe_allow_html=True)
+footer()
