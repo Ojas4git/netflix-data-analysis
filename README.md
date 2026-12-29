@@ -4,6 +4,8 @@
 
 **What people watched from 2025 to June 2026, plus a catalogue explorer and recommender**
 
+### [🚀 Open the live dashboard](https://netflix-data-analysis-yrbmdqyfmhwugcfy7ugfuf.streamlit.app/)
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
